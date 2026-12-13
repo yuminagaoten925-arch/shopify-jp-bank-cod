@@ -1,0 +1,39 @@
+<div class="jp-bank-cod-widget" style="margin: 12px 0; padding: 12px 14px; border: 1px solid #e5e7eb; border-radius: 10px; background: {{ block.settings.bg_color }}; font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif; font-size: 13px; color: #1f2937;">
+  <div style="font-weight: 700; margin-bottom: 6px; color: {{ block.settings.accent_color }};">
+    {{ block.settings.heading }}
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;">
+    {% if block.settings.show_bank_badge %}
+      <span style="padding: 3px 9px; border-radius: 999px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; font-size: 12px; font-weight: 600;">銀行振込対応</span>
+    {% endif %}
+    {% if block.settings.show_cod_badge %}
+      <span style="padding: 3px 9px; border-radius: 999px; background: #f0fdfa; border: 1px solid #99f6e4; color: #115e59; font-size: 12px; font-weight: 600;">代金引換（代引き）対応</span>
+    {% endif %}
+    {% if block.settings.show_b2b_badge %}
+      <span style="padding: 3px 9px; border-radius: 999px; background: #f3f4f6; border: 1px solid #d1d5db; color: #374151; font-size: 12px; font-weight: 600;">法人請求書払い可</span>
+    {% endif %}
+  </div>
+  <div style="font-size: 12px; color: #4b5563; line-height: 1.6;">
+    {{ block.settings.summary_text }}
+    <a href="/pages/payment-bank-cod-guide" style="color: {{ block.settings.accent_color }}; font-weight: 600; text-decoration: underline; margin-left: 6px;">
+      {{ block.settings.link_label }}
+    </a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "JP 銀行振込・代引き案内バッジ",
+  "target": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "見出し", "default": "銀行振込・代金引換でのお支払いに対応しています" },
+    { "type": "checkbox", "id": "show_bank_badge", "label": "銀行振込バッジを表示", "default": true },
+    { "type": "checkbox", "id": "show_cod_badge", "label": "代金引換バッジを表示", "default": true },
+    { "type": "checkbox", "id": "show_b2b_badge", "label": "法人請求書払いバッジを表示", "default": false },
+    { "type": "text", "id": "summary_text", "label": "補足テキスト", "default": "振込先口座・ヤマト/佐川代引き手数料表（¥330〜）はガイドページをご確認ください。" },
+    { "type": "text", "id": "link_label", "label": "リンク文言", "default": "詳細を見る →" },
+    { "type": "color", "id": "bg_color", "label": "背景色", "default": "#f8fafc" },
+    { "type": "color", "id": "accent_color", "label": "アクセントカラー", "default": "#1b365d" }
+  ]
+}
+{% endschema %}

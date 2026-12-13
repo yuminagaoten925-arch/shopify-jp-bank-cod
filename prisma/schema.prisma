@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:dev.sqlite"
+}
+
+model Session {
+  id                  String    @id
+  shop                String
+  state               String
+  isOnline            Boolean   @default(false)
+  scope               String?
+  expires             DateTime?
+  accessToken         String
+  userId              BigInt?
+  firstName           String?
+  lastName            String?
+  email               String?
+  accountOwner        Boolean   @default(false)
+  locale              String?
+  collaborator        Boolean?  @default(false)
+  emailVerified       Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+model PaymentGuideConfig {
+  shop                     String   @id
+  enableBankTransfer       Boolean  @default(true)
+  bankName                 String   @default("")
+  branchName               String   @default("")
+  accountType              String   @default("普通")
+  accountNumber            String   @default("")
+  accountHolderKana        String   @default("")
+  secondaryBankNote        String   @default("")
+  transferDeadlineDays     Int      @default(7)
+  transferFeeBearer        String   @default("お客様ご負担")
+  transferNameRule         String   @default("ご注文者様のお名前（フルネーム）でお振込みください。法人名義や別名義でお振込みの場合は、事前にメールにてご連絡ください。")
+  enableCod                Boolean  @default(true)
+  codCarrierPreset         String   @default("yamato")
+  codTier1MaxJpy           Int      @default(9999)
+  codTier1FeeJpy           Int      @default(330)
+  codTier2MaxJpy           Int      @default(29999)
+  codTier2FeeJpy           Int      @default(440)
+  codTier3MaxJpy           Int      @default(99999)
+  codTier3FeeJpy           Int      @default(660)
+  codTier4MaxJpy           Int      @default(300000)
+  codTier4FeeJpy           Int      @default(1100)
+  codFreeThresholdJpy      Int      @default(0)
+  codCardAccepted          Boolean  @default(true)
+  codNote                  String   @default("商品お受け取り時に配送ドライバーへ商品代金＋代引き手数料をお支払いください。長期不在・受取辞退の場合は往復送料および手数料をご請求させていただく場合がございます。")
+  enableB2bInvoiceGuide    Boolean  @default(false)
+  b2bInvoiceNote           String   @default("法人・官公庁・学校様向けの請求書払い（月末締め翌月末払い）に対応しております。ご希望の場合はお問い合わせフォームよりご連絡ください。")
+  supportEmail             String   @default("")
+  bilingualMode            Boolean  @default(false)
+  paymentGuidePageId       String   @default("")
+  codFaqPageId             String   @default("")
+  updatedAt                DateTime @updatedAt
+}
+
+model GuidePublishLog {
+  id          String   @id @default(cuid())
+  shop        String
+  pageType    String
+  pageHandle  String
+  pageId      String
+  actionType  String
+  createdAt   DateTime @default(now())
+}
+
+model ShopPlan {
+  shop             String   @id
+  planKey          String   @default("free")
+  subscriptionName String?
+  chargeId         String?
+  updatedAt        DateTime @updatedAt
+}
