@@ -1,7 +1,18 @@
+import type { LoaderFunctionArgs } from "react-router";
+import { redirect } from "react-router";
+
+export const loader = async ({ request }: LoaderFunctionArgs) => {
+  const url = new URL(request.url);
+  if (url.searchParams.get("shop") || url.searchParams.get("host")) {
+    throw redirect(`/app?${url.searchParams.toString()}`);
+  }
+  return null;
+};
+
 export default function Landing() {
   return (
     <main style={{ maxWidth: 820, margin: "48px auto", padding: "0 20px", fontFamily: "'Hiragino Kaku Gothic ProN', system-ui, sans-serif", lineHeight: 1.75, color: "#111827" }}>
-      <h1 style={{ fontSize: 30, marginBottom: 8 }}>JP Bank & COD Guide</h1>
+      <h1 style={{ fontSize: 30, marginBottom: 8 }}>JP Bank &amp; COD Guide</h1>
       <p style={{ color: "#4b5563", fontSize: 16 }}>
         日本のShopifyストア向けに、<strong>銀行振込口座ガイド</strong>・<strong>ヤマト/佐川/日本郵便の代金引換（代引き）手数料表</strong>・<strong>法人請求書払い案内</strong>をワンクリック公開し、OS 2.0商品/カートブロックでカゴ落ちを防ぐゼロ顧客データ権限アプリです。
       </p>
